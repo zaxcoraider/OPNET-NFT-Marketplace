@@ -1,0 +1,487 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SATOSHI MARKET — CYBERPUNK 2100 DESIGN SYSTEM
+   ============================================================ */
+
+:root {
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 72px;
+
+  /* Core backgrounds */
+  --bg-primary:   #020609;
+  --bg-secondary: #050e1a;
+  --bg-card:      #060d18;
+  --bg-card-hover:#0a1628;
+  --sidebar-bg:   #030810;
+
+  /* Neon palette */
+  --neon-green:      #00ff88;
+  --neon-green-dim:  rgba(0, 255, 136, 0.12);
+  --btc-orange:      #f7931a;
+  --btc-orange-dim:  rgba(247, 147, 26, 0.12);
+  --cyber-gold:      #ffd700;
+  --cyber-gold-dim:  rgba(255, 215, 0, 0.12);
+  --neon-blue:       #00d4ff;
+  --neon-purple:     #bf7fff;
+
+  /* Legacy compat */
+  --background:  var(--bg-primary);
+  --card-bg:     var(--bg-card);
+  --accent:      #00ff88;
+  --accent-blue: #00d4ff;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; padding: 0; margin: 0; }
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+/* ── Animated cyber-grid background ── */
+body {
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Moving scan-line ── */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0,255,136,0.5) 50%, transparent 100%);
+  animation: scanDown 10s linear infinite;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@keyframes scanDown {
+  0%   { top: -3px;   opacity: 0; }
+  3%   { opacity: 1; }
+  97%  { opacity: 0.6; }
+  100% { top: 100vh;  opacity: 0; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ff88, #00aa55);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: #00ff88; box-shadow: 0 0 6px rgba(0,255,136,0.5); }
+
+/* ── Selection ── */
+::selection { background: rgba(0,255,136,0.18); color: #00ff88; }
+
+/* ============================================================
+   GLASSMORPHISM
+   ============================================================ */
+.glass {
+  background: rgba(5, 14, 26, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 255, 136, 0.08);
+}
+
+.glass-dark {
+  background: rgba(3, 8, 16, 0.80);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(0, 255, 136, 0.06);
+}
+
+/* ============================================================
+   GRADIENT TEXT
+   ============================================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #00ff88, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #ffd700, #f7931a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-orange {
+  background: linear-gradient(135deg, #f7931a, #ff6b35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   GLOW UTILITIES
+   ============================================================ */
+.glow-green  { box-shadow: 0 0 12px rgba(0,255,136,0.45), 0 0 40px rgba(0,255,136,0.12); }
+.glow-orange { box-shadow: 0 0 12px rgba(247,147,26,0.45), 0 0 40px rgba(247,147,26,0.12); }
+.glow-gold   { box-shadow: 0 0 12px rgba(255,215,0,0.45),  0 0 40px rgba(255,215,0,0.12); }
+.glow-blue   { box-shadow: 0 0 12px rgba(0,212,255,0.45),  0 0 40px rgba(0,212,255,0.12); }
+.glow-purple { box-shadow: 0 0 12px rgba(191,127,255,0.45),0 0 40px rgba(191,127,255,0.12); }
+
+.text-glow-green  { text-shadow: 0 0 8px rgba(0,255,136,0.9),  0 0 24px rgba(0,255,136,0.4); }
+.text-glow-orange { text-shadow: 0 0 8px rgba(247,147,26,0.9), 0 0 24px rgba(247,147,26,0.4); }
+.text-glow-gold   { text-shadow: 0 0 8px rgba(255,215,0,0.9),  0 0 24px rgba(255,215,0,0.4); }
+
+/* ============================================================
+   NFT CARD — 3-D TILT + NEON BORDER
+   ============================================================ */
+.nft-card {
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nft-card:hover {
+  box-shadow: 0 30px 90px rgba(0,255,136,0.12),
+              0 0 50px rgba(0,255,136,0.06);
+}
+
+/* Cyber card gradient border trick */
+.cyber-card {
+  position: relative;
+  background: linear-gradient(140deg, var(--bg-card), var(--bg-secondary));
+  border: 1px solid rgba(0,255,136,0.10);
+}
+
+/* ============================================================
+   SIDEBAR TRANSITION
+   ============================================================ */
+.sidebar-transition {
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* ============================================================
+   ACTIVE NAV
+   ============================================================ */
+.nav-active {
+  background: linear-gradient(90deg, rgba(0,255,136,0.10), rgba(0,212,255,0.04));
+  border-right: 2px solid #00ff88;
+  box-shadow: inset 0 0 24px rgba(0,255,136,0.04);
+}
+
+/* ============================================================
+   BUTTON PULSE
+   ============================================================ */
+.btn-pulse { animation: btnPulse 2s ease-in-out infinite; }
+
+@keyframes btnPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+  50%     { box-shadow: 0 0 0 10px rgba(0,255,136,0); }
+}
+
+/* ============================================================
+   SHIMMER / SKELETON
+   ============================================================ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0,255,136,0.02) 25%,
+    rgba(0,255,136,0.07) 50%,
+    rgba(0,255,136,0.02) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   GLITCH TEXT
+   ============================================================ */
+.glitch { position: relative; }
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glitch:hover::before {
+  opacity: 0.7;
+  color: #00ff88;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+  transform: translateX(-2px);
+  animation: glitch1 0.25s steps(2) infinite;
+}
+
+.glitch:hover::after {
+  opacity: 0.7;
+  color: #f7931a;
+  clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  transform: translateX(2px);
+  animation: glitch2 0.25s steps(2) infinite;
+}
+
+@keyframes glitch1 { 0%{transform:translateX(-2px)} 50%{transform:translateX(2px)} 100%{transform:translateX(-2px)} }
+@keyframes glitch2 { 0%{transform:translateX(2px)} 50%{transform:translateX(-2px)} 100%{transform:translateX(2px)} }
+
+/* ============================================================
+   BORDER PULSE
+   ============================================================ */
+.border-pulse {
+  animation: borderGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+  0%,100% { border-color: rgba(0,255,136,0.15); box-shadow: 0 0 5px rgba(0,255,136,0.08); }
+  50%     { border-color: rgba(0,255,136,0.45); box-shadow: 0 0 18px rgba(0,255,136,0.25); }
+}
+
+/* ============================================================
+   NFT GRADIENT PLACEHOLDERS (cyberpunk palette)
+   ============================================================ */
+.nft-gradient-1 { background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%); }
+.nft-gradient-2 { background: linear-gradient(135deg, #f7931a 0%, #ff6b35 100%); }
+.nft-gradient-3 { background: linear-gradient(135deg, #ffd700 0%, #f7931a 100%); }
+.nft-gradient-4 { background: linear-gradient(135deg, #00d4ff 0%, #bf7fff 100%); }
+.nft-gradient-5 { background: linear-gradient(135deg, #bf7fff 0%, #f7931a 100%); }
+.nft-gradient-6 { background: linear-gradient(135deg, #00ff88 0%, #ffd700 100%); }
+.nft-gradient-7 { background: linear-gradient(135deg, #ff6b35 0%, #bf7fff 100%); }
+.nft-gradient-8 { background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%); }
+
+/* ============================================================
+   TABLE / INPUT / BADGE
+   ============================================================ */
+.table-row-hover:hover { background: rgba(0,255,136,0.04); }
+
+.input-glow:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,255,136,0.3);
+  border-color: rgba(0,255,136,0.5);
+}
+
+.input-field {
+  background: rgba(0,255,136,0.03);
+  border: 1px solid rgba(0,255,136,0.12);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-field::placeholder { color: rgba(156,163,175,0.5); }
+.input-field:focus {
+  outline: none;
+  border-color: rgba(0,255,136,0.4);
+  box-shadow: 0 0 12px rgba(0,255,136,0.12);
+}
+.input-field option { background: #030810; }
+
+.badge-live {
+  background: rgba(0,255,136,0.10);
+  color: #00ff88;
+  border: 1px solid rgba(0,255,136,0.30);
+  text-shadow: 0 0 8px rgba(0,255,136,0.6);
+}
+.badge-upcoming {
+  background: rgba(0,212,255,0.10);
+  color: #00d4ff;
+  border: 1px solid rgba(0,212,255,0.30);
+}
+.badge-ended {
+  background: rgba(107,114,128,0.10);
+  color: #9ca3af;
+  border: 1px solid rgba(107,114,128,0.25);
+}
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+.tooltip { position: relative; }
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  background: #030810;
+  color: #00ff88;
+  font-size: 11px;
+  font-family: 'Space Grotesk', monospace;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+  border: 1px solid rgba(0,255,136,0.3);
+  box-shadow: 0 0 12px rgba(0,255,136,0.2);
+  z-index: 100;
+}
+
+.tooltip:hover::after { opacity: 1; }
+
+/* ============================================================
+   TICKER / ORBITRON NUMBERS
+   ============================================================ */
+.ticker {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   CORNER DECORATION HELPER
+   ============================================================ */
+.corner-box { position: relative; }
+
+.corner-box::before,
+.corner-box::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(0,255,136,0.5);
+  border-style: solid;
+}
+
+.corner-box::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.corner-box::after  { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+/* ============================================================
+   NFT GRID (responsive)
+   ============================================================ */
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Mobile: always 2 columns at small screens ── */
+@media (max-width: 640px) {
+  .nft-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.625rem;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 641px) {
+  .nft-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+/* ── Touch / mobile: disable heavy effects ── */
+@media (hover: none) and (pointer: coarse) {
+  /* Kill the scan-line — battery-intensive on mobile */
+  body::after { display: none !important; }
+  /* Kill floating particles */
+  .particle { display: none !important; }
+  /* Kill cursor follower */
+  .cursor-follower { display: none !important; }
+  /* Slow/disable border pulse to save CPU */
+  .border-pulse { animation: none; }
+}
+
+/* ── Prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none !important; }
+  .particle { display: none !important; }
+  .cursor-follower { display: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Minimum touch targets (44px) ── */
+@media (hover: none) and (pointer: coarse) {
+  button, a[role="button"], [role="menuitem"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── Safe area insets (notch phones) ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* ============================================================
+   CYBER HEADING STYLE
+   ============================================================ */
+.cyber-heading {
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   FLOATING PARTICLES (pure CSS, 6 nodes)
+   ============================================================ */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,136,0.6), transparent);
+  animation: floatParticle linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* ============================================================
+   CURSOR GLOW (JS-applied)
+   ============================================================ */
+.cursor-follower {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, rgba(0,255,136,0.35), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear, width 0.2s, height 0.2s;
+  mix-blend-mode: screen;
+}
+
+/* ============================================================
+   RIPPLE ON CLICK
+   ============================================================ */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0,255,136,0.25);
+  transform: scale(0);
+  animation: rippleOut 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleOut {
+  to { transform: scale(4); opacity: 0; }
+}
